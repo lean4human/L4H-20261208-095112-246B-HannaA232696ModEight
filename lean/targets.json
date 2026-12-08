@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-095112-246B-HannaA232696ModEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb Q[[x]]$ be the normalized rational formal power series satisfying\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x/A'(x)\\bigr).\n$$\nWrite $a(n)=n!\\,[x^n]A(x)$ for its signed integer exponential coefficients. Prove Hanna’s third congruence in OEIS A232696.\n$$\na(n)\\equiv0\\pmod{8}\\qquad\\text{for every }n\\ge18.\n$$",
+          "title": "Paul D. Hanna’s OEIS A232696 congruence modulo 8",
+          "value": "This conjecture asks for uniform divisibility by $8$ of the tail of a sequence defined by a nonlinear derivative-substitution equation. The listed term $a(17)=12585468136754891100\\equiv4\\pmod{8}$ makes $18$ the sharp cutoff if the conjecture holds."
+        },
+        "zh": {
+          "statement": "设 $A(x)\\in\\mathbb Q[[x]]$ 为满足下列条件的正规化有理系数形式幂级数。\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x/A'(x)\\bigr).\n$$\n令 $a(n)=n!\\,[x^n]A(x)$ 为其带符号的整数指数生成系数。证明 Hanna 在 OEIS A232696 中的第三条同余猜想。\n$$\na(n)\\equiv0\\pmod{8}\\qquad\\text{对所有 }n\\ge18.\n$$",
+          "title": "Paul D. Hanna 的 OEIS A232696 模 8 同余猜想",
+          "value": "这条猜想刻画由非线性导数代入方程定义的数列何时开始每项均被 $8$ 整除。原文所列 $a(17)=12585468136754891100\\equiv4\\pmod{8}$ 表明，若猜想成立，$18$ 就是精确下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A232696/internal, revision #11 (December 3, 2013), third %C congruence under “CONJECTURES.” The line reads “a(n) == 0 (mod 2^3) for n>=18.” %N defines the e.g.f. and normalization. %O starts at 0. %A credits Paul D. Hanna on November 28, 2013.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the modulo 8 conjecture in OEIS A232696. The pinned TrureTuring theorem HannaA232696Congruences.result proves integrality at every index and the preceding congruences modulo 2 from index 4 and modulo 4 from index 10. Its conclusion stops at modulus 4.",
+        "revision": "4c313710ecf6a17a45d7e61dab9edac4f7150227",
+        "sha256": "1b0e51dc62323e790bb9b3e5ead1977b4738bad83dfd334d3ec222a683f765e6"
+      },
+      "state": "preparing",
+      "target_digest": "a605aee3911462a4952024d59987d88d624f76790aa9bb1daf114a797a4d2ba8"
+    }
+  }
 }
