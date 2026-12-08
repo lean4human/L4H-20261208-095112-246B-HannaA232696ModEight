@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inner series has constant coefficient zero. The equation then yields constantCoeff A' = 1, so A' is a unit.",
+      "clause": "normalized-formal-equation",
+      "conclusion": "Both hypotheses precede the assertions on the factorial-normalized coefficients.",
+      "definitions": "PowerSeries.derivative is formal differentiation. The substitution argument is X times the multiplicative inverse of the derivative.",
+      "dependencies": "The Mathlib derivative, substitution, and formal inverse are used directly.",
+      "hypotheses": "A has constant coefficient 1 and satisfies the formal equation in the NAME field.",
+      "nonvacuity": "The pinned integral recurrence supplies a unique normalized solution at k = 0, p = 1, and r = true.",
+      "quantifiers": "Every rational formal power series A satisfying the normalized equation.",
+      "scope_and_credit": "Paul D. Hanna gives the equation and normalization in the NAME field of OEIS A232696.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OFFSET starts at 0. The listed term a(3) = −1 illustrates why the codomain is ℤ.",
+      "clause": "integer-exponential-coefficients",
+      "conclusion": "Lean supplies an integer witness sequence and compares its rational cast with the normalized coefficient.",
+      "definitions": "The coefficient of x^n/n! is n! times the ordinary coefficient of x^n.",
+      "dependencies": "Uses Mathlib ordinary coefficient extraction, Nat.factorial and the integer cast into ℚ.",
+      "hypotheses": "The exponential generating function and its signed indexed coefficients are identified by NAME, EXAMPLE, DATA and OFFSET.",
+      "nonvacuity": "The normalized recurrence supplies the series, and the factorial is nonzero in ℚ at every index.",
+      "quantifiers": "One sequence a represents the factorial-normalized coefficient of A at every natural-number index.",
+      "scope_and_credit": "Hanna's exponential generating function specifies the coefficients. The pinned lower-modulus result proves all-index integrality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The clause includes 18. The source lists a(17) = 12585468136754891100, which leaves remainder 4 modulo 8.",
+      "clause": "modulo-eight-tail",
+      "conclusion": "Every term at or above the threshold is divisible by 8.",
+      "definitions": "Integer divisibility by 8 expresses congruence to zero modulo 2^3.",
+      "dependencies": "The prior formal result supplies integrality and the lower moduli. The modulo 8 argument checks a full polynomial residual and uses the pinned residual transfer theorem.",
+      "hypotheses": "The inclusive threshold is 18 and a comes from the normalized solution.",
+      "nonvacuity": "The unique normalized solution exists and the threshold contains infinitely many indices.",
+      "quantifiers": "For every natural n at or above 18, with the same integer sequence a.",
+      "scope_and_credit": "Paul D. Hanna added this clause in revision 2 on November 28, 2013. The approved revision 11 retains it in COMMENTS. The lower congruences and the general powers assertion are separate clauses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33d7612df396acf7165f58f8ad582102e25738ca7908a7d9af36231ef9b12645",
+  "repository": "lean4human/L4H-20261208-095112-246B-HannaA232696ModEight",
+  "reviewer_operation": "site-review-zihoozpfPT_VjyokZ9fnQ92j_UevpiSERloOHJZoJmA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original Chinese and English publication text, frozen manuscript, and formal Target.lean agree with OEIS A232696 revision 11. The third COMMENTS congruence introduced by Paul D. Hanna in revision 2 gives modulus 2^3 and the inclusive threshold 18. NAME fixes the normalized formal equation. EXAMPLE and OFFSET identify signed factorial-normalized coefficients indexed from zero. The defining hypotheses have a unique rational formal solution by the fixed upstream integral recurrence. The printed general-power COMMENTS clause has the index expression n ≥ 8n − 6. The separate residue-sum EXAMPLE uses a corresponding exponent-dependent cutoff, and that assertion is a different target.",
+  "source_digest": "1b0e51dc62323e790bb9b3e5ead1977b4738bad83dfd334d3ec222a683f765e6",
+  "target_id": "proposition"
+}

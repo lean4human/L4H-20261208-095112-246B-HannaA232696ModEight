@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A(0)=1,\\qquad A'(x)=A\\bigl(x/A'(x)\\bigr).",
+      "id": "normalized-formal-equation",
+      "lean_fragment": "∀ A : PowerSeries ℚ, PowerSeries.constantCoeff A = 1 →\n    PowerSeries.derivative (R := ℚ) A =\n      A.subst (PowerSeries.X * (PowerSeries.derivative (R := ℚ) A)⁻¹) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a(n)=n!\\,[x^n]A(x)$ for its signed integer exponential coefficients.",
+      "id": "integer-exponential-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * PowerSeries.coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\equiv0\\pmod{8}\\qquad\\text{for every }n\\ge18.",
+      "id": "modulo-eight-tail",
+      "lean_fragment": "∀ n : ℕ, 18 ≤ n → (8 : ℤ) ∣ a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c313710ecf6a17a45d7e61dab9edac4f7150227",
+  "reading": {
+    "en": {
+      "contribution": "The third congruence in OEIS A232696 asks for divisibility by 8 at every index n ≥ 18.",
+      "credit": "Paul D. Hanna proposed the congruence in OEIS A232696 in 2013. The pinned TrureTuring result proves integrality and the congruences modulo 2 and 4.",
+      "motivation": "The derivative-substitution equation determines a signed integer exponential coefficient sequence. The conjecture identifies the start of its uniformly divisible tail modulo 8.",
+      "statement": "Let $A(x)\\in\\mathbb Q[[x]]$ be the normalized rational formal power series satisfying\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x/A'(x)\\bigr).\n$$\nWrite $a(n)=n!\\,[x^n]A(x)$ for its signed integer exponential coefficients. Prove Hanna’s third congruence in OEIS A232696.\n$$\na(n)\\equiv0\\pmod{8}\\qquad\\text{for every }n\\ge18.\n$$",
+      "title": "Paul D. Hanna’s OEIS A232696 congruence modulo 8"
+    },
+    "zh": {
+      "contribution": "OEIS A232696 的第三条同余猜想要求对所有 n ≥ 18，a(n) 均可被 8 整除。",
+      "credit": "Paul D. Hanna 于 2013 年在 OEIS A232696 提出该猜想。固定版本的 TrureTuring 定理证明全下标整数性及模 2 和模 4 的两条同余。",
+      "motivation": "导数代入方程确定带符号的整数指数生成系数。该猜想给出这些系数从何处起始终被 8 整除。",
+      "statement": "设 $A(x)\\in\\mathbb Q[[x]]$ 为满足下列条件的正规化有理系数形式幂级数。\n$$\nA(0)=1,\\qquad A'(x)=A\\bigl(x/A'(x)\\bigr).\n$$\n令 $a(n)=n!\\,[x^n]A(x)$ 为其带符号的整数指数生成系数。证明 Hanna 在 OEIS A232696 中的第三条同余猜想。\n$$\na(n)\\equiv0\\pmod{8}\\qquad\\text{对所有 }n\\ge18.\n$$",
+      "title": "Paul D. Hanna 的 OEIS A232696 模 8 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-095112-246B-HannaA232696ModEight",
+  "review_scope": {
+    "boundary_cases": "The inner series has zero constant term and the equation gives A'(0) = 1. The threshold 18 is included and a(17) has remainder 4.",
+    "correspondence": {
+      "conclusion": "A single integer sequence realizes all factorial-normalized coefficients, with 8 dividing a(n) for every n ≥ 18.",
+      "correspondence": "In Lean, the hypotheses use constantCoeff, derivative and subst. The integer witness is tied to the rational series coefficient at each index and the final universal claim uses integer divisibility.",
+      "definitions": "A is a formal power series over ℚ and a(n) = n![x^n]A. The inner argument x/A'(x) is the series X times the formal inverse of A'.",
+      "hypotheses": "The source fixes A(0) = 1 and A'(x) = A(x/A'(x)). The target covers every A under these conditions.",
+      "reviewer": "site-review-zihoozpfPT_VjyokZ9fnQ92j_UevpiSERloOHJZoJmA",
+      "scope": "The independent third COMMENTS clause is reproduced in full. The other three clauses concern moduli 2 and 4 with earlier cutoffs, and the general powers of 2.",
+      "source_statement": "OEIS A232696, approved revision 11 (December 3, 2013), third congruence under CONJECTURES in COMMENTS. NAME, EXAMPLE and OFFSET specify the sequence. Revision 2 credits Paul D. Hanna with the clause."
+    },
+    "dependencies": "The target uses Mathlib formal power series. The fixed HannaEGFMachinery declarations support normalization, integral unit cancellation and modular residual transfer.",
+    "domains": "Rational formal power series, natural indices starting at 0, and signed integer exponential coefficients.",
+    "nonvacuity": "The specialization of the pinned integral recurrence to its reciprocal branch at p = 1 gives an existing unique normalized formal series.",
+    "preparer": "site-publication-4c313710ecf6a17a45d7e61dab9edac4f7150227",
+    "reviewer": "site-review-zihoozpfPT_VjyokZ9fnQ92j_UevpiSERloOHJZoJmA",
+    "source_sha256": "1b0e51dc62323e790bb9b3e5ead1977b4738bad83dfd334d3ec222a683f765e6",
+    "target_digest": "a605aee3911462a4952024d59987d88d624f76790aa9bb1daf114a797a4d2ba8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A232696/internal, revision #11 (December 3, 2013), third %C congruence under “CONJECTURES.” The line reads “a(n) == 0 (mod 2^3) for n>=18.” %N defines the e.g.f. and normalization. %O starts at 0. %A credits Paul D. Hanna on November 28, 2013.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the modulo 8 conjecture in OEIS A232696. The pinned TrureTuring theorem HannaA232696Congruences.result proves integrality at every index and the preceding congruences modulo 2 from index 4 and modulo 4 from index 10. Its conclusion stops at modulus 4.",
+    "revision": "4c313710ecf6a17a45d7e61dab9edac4f7150227",
+    "sha256": "1b0e51dc62323e790bb9b3e5ead1977b4738bad83dfd334d3ec222a683f765e6"
+  },
+  "source_digest": "1b0e51dc62323e790bb9b3e5ead1977b4738bad83dfd334d3ec222a683f765e6",
+  "sources": {
+    "README.md": {
+      "sha256": "1b0e51dc62323e790bb9b3e5ead1977b4738bad83dfd334d3ec222a683f765e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\n/-- Hanna's modulo-eight conjecture for OEIS A232696. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℚ, PowerSeries.constantCoeff A = 1 →\n    PowerSeries.derivative (R := ℚ) A =\n      A.subst (PowerSeries.X * (PowerSeries.derivative (R := ℚ) A)⁻¹) →\n    ∃ a : ℕ → ℤ,\n      (∀ n : ℕ, (n.factorial : ℚ) * PowerSeries.coeff n A = (a n : ℚ)) ∧\n      ∀ n : ℕ, 18 ≤ n → (8 : ℤ) ∣ a n\n",
+    "state": "preparing",
+    "target_digest": "a605aee3911462a4952024d59987d88d624f76790aa9bb1daf114a797a4d2ba8"
+  },
+  "target_id": "proposition"
+}
