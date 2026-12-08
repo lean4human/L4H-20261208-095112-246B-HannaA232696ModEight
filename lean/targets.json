@@ -24,6 +24,30 @@
           "value": "这条猜想刻画由非线性导数代入方程定义的数列何时开始每项均被 $8$ 整除。原文所列 $a(17)=12585468136754891100\\equiv4\\pmod{8}$ 表明，若猜想成立，$18$ 就是精确下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The inner series has zero constant term and the equation gives A'(0) = 1. The threshold 18 is included and a(17) has remainder 4.",
+        "correspondence": {
+          "conclusion": "A single integer sequence realizes all factorial-normalized coefficients, with 8 dividing a(n) for every n ≥ 18.",
+          "correspondence": "In Lean, the hypotheses use constantCoeff, derivative and subst. The integer witness is tied to the rational series coefficient at each index and the final universal claim uses integer divisibility.",
+          "definitions": "A is a formal power series over ℚ and a(n) = n![x^n]A. The inner argument x/A'(x) is the series X times the formal inverse of A'.",
+          "hypotheses": "The source fixes A(0) = 1 and A'(x) = A(x/A'(x)). The target covers every A under these conditions.",
+          "reviewer": "site-review-zihoozpfPT_VjyokZ9fnQ92j_UevpiSERloOHJZoJmA",
+          "scope": "The independent third COMMENTS clause is reproduced in full. The other three clauses concern moduli 2 and 4 with earlier cutoffs, and the general powers of 2.",
+          "source_statement": "OEIS A232696, approved revision 11 (December 3, 2013), third congruence under CONJECTURES in COMMENTS. NAME, EXAMPLE and OFFSET specify the sequence. Revision 2 credits Paul D. Hanna with the clause."
+        },
+        "dependencies": "The target uses Mathlib formal power series. The fixed HannaEGFMachinery declarations support normalization, integral unit cancellation and modular residual transfer.",
+        "domains": "Rational formal power series, natural indices starting at 0, and signed integer exponential coefficients.",
+        "evidence": {
+          "audit_sha256": "d55529b2df03bf94cf7270e6f8a685d6e40c7a8d70e6ecf693a67c9920e4e671",
+          "owner_pull_request": 1,
+          "proposal_sha256": "33d7612df396acf7165f58f8ad582102e25738ca7908a7d9af36231ef9b12645"
+        },
+        "nonvacuity": "The specialization of the pinned integral recurrence to its reciprocal branch at p = 1 gives an existing unique normalized formal series.",
+        "preparer": "site-publication-4c313710ecf6a17a45d7e61dab9edac4f7150227",
+        "reviewer": "site-review-zihoozpfPT_VjyokZ9fnQ92j_UevpiSERloOHJZoJmA",
+        "source_sha256": "1b0e51dc62323e790bb9b3e5ead1977b4738bad83dfd334d3ec222a683f765e6",
+        "target_digest": "a605aee3911462a4952024d59987d88d624f76790aa9bb1daf114a797a4d2ba8"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "4c313710ecf6a17a45d7e61dab9edac4f7150227",
         "sha256": "1b0e51dc62323e790bb9b3e5ead1977b4738bad83dfd334d3ec222a683f765e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a605aee3911462a4952024d59987d88d624f76790aa9bb1daf114a797a4d2ba8"
     }
   }
